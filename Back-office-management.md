@@ -8,16 +8,17 @@ This explorer tree node contains a direct link to 'FredhopperIndexExport' CronJo
 
 The index configuration instance to be used by this process can be assigned to the job via the "General" tab:
 
-
+[[images/backoffice_cronjob.png]]
 
 The 'Index Configuration' navigation node shown below enables you to configure all necessary parameters for your indexing process, e.g. locales and meta attributes.
 
+[[images/backoffice_config.png]]
 
 The 'Meta Attributes' assigned here can also be found via their own 'Meta Attribute Data' node.
 
 Here are two examples:
 
-
+[[images/meta_name.png]]
 
 Note that 'name' is a simple attribute mapping: its value will be retrieved by looking up the attribute value for the product, corresponding to the provided attribute qualifier.
 
@@ -29,7 +30,7 @@ The 'isVariantAttribute' boolean flag is set to false; this signifies that the a
 
 The following example of a MetaAttribute instance is set up to define the 'price' attribute of a product:
 
-
+[[images/meta_price.png]]
 
 Here, no 'Attribute Qualifier' is given as there is simply no single corresponding attribute value this value corresponds to.
 
