@@ -1,4 +1,4 @@
-# Integration with default hybris logic
+## Integration with default hybris logic
 
 Once your data has been successfully generated, published and indexed, the Fredhopper instance is ready to answer queries and serve your site.
 
