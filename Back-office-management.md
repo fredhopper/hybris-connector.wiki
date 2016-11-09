@@ -1,4 +1,4 @@
-# Configuration management
+## Configuration management
 
 Key configuration items for the plug-in's index generation process can be administered through the hybris back-office.
 
