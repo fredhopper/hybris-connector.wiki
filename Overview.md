@@ -16,7 +16,7 @@ To achieve these aims, the process is divided into multiple parts:
 
 This diagram illustrates the concept:
 
-image:images/Exporter_process.png
+[[images/Exporter_process.png]]
 
 ## Query engine
 Integrating the querying process into hybris consists of three steps:
