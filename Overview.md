@@ -1,6 +1,6 @@
 The hybris Connector solution can be divided into two main conceptual components:
-* File exporter: responsible for generating and exporting the CSV files to Fredhopper.
-* Query engine: responsible for querying the Fredhopper online index.
+* **File exporter**: responsible for generating and exporting the CSV files to Fredhopper.
+* **Query engine**: responsible for querying the Fredhopper online index.
 
 Each component is covered in its own section below.
 
@@ -16,7 +16,7 @@ To achieve these aims, the process is divided into multiple parts:
 
 This diagram illustrates the concept:
 
-image:images/Exporter_process.png
+[[images/Exporter_process.png]]
 
 ## Query engine
 Integrating the querying process into hybris consists of three steps:
