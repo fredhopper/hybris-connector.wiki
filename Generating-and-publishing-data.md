@@ -56,7 +56,7 @@ Note that these definitions can contain a reference to a corresponding attribute
 
 [[images/CategoryDataCollector.png]]
 
-he top level category in the Fredhopper categorisation concept is called the 'universe'. In most cases a Fredhopper setup has a single 'universe'.
+The top level category in the Fredhopper categorisation concept is called the 'universe'. In most cases a Fredhopper setup has a single 'universe'.
 
 Within the 'fredhoppersearch' extension's Spring bean definition, the top level category name can be set via the 'universe' attribute of the CategoryDataCollector bean.
 
