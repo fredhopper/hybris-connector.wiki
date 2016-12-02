@@ -12,6 +12,8 @@ As per standard Hybris architecture, all components of the Connector can be over
 4. Add both 'fredhoppersearch' and your newly generated Connector extension to your _localextensions.xml_ file.
 5. Configure all required properties in your _local.properties_ file (for a complete list click below).
 
+[Click here for more details](https://github.com/fredhopper/hybris-connector/wiki/Installing-the-plug-in)
+
 
 
 ## 2. Configure the export logic
@@ -26,6 +28,10 @@ As per standard Hybris architecture, all components of the Connector can be over
 3. Run "ant all", update running system and trigger the cronjob "fredhopperIndexExportJob" to generate and publish your index to Fredhopper.
 4. Connect to Fredhopper and verify your data has been correctly published.
 
+[Click here for more details](https://github.com/fredhopper/hybris-connector/wiki/Generating-and-publishing-data)
+
 ## 3. Configure the query logic
 1. Customize (or override) the _DocumentSearchResultValuePopulator_ class, which is responsible at service level for populating the  DocumentData.values attribute. 
 2. Run "ant all", access your front-end and submit a search request. Your results should be coming from Hybris.
+
+[Click here for more details](https://github.com/fredhopper/hybris-connector/wiki/Front-end-integration)
