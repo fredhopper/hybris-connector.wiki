@@ -13,6 +13,8 @@ The *Fredhopper/SAP Hybris Connector* repository consists of the following compo
 * `fredhoppercore`: A prepackaged `JAR` which contains core classes and beans required both to generate input data and query the Fredhopper index. It does not contain any references to or dependencies on any hybris code. This lets you reuse it in other solutions. 
 * `fredhoppertemplate`: A template for generating a new local extension using `ant extgen`.
 
+You can override all components of the *Fredhopper/SAP Hybris Connector* in your project to meet your specific requirements.
+
 > **NOTE:** You need to install the extension locally. For more information, see [README.md: Install the Extension](https://github.com/fredhopper/hybris-connector/blob/master/README.md#install-the-extension).
 
 ## Extension Overview
