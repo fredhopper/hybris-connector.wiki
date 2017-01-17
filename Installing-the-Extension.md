@@ -1,3 +1,5 @@
+> **IMPORTANT:** This page is now archived. To learn how to install and configure the extension, see [README.md](https://github.com/fredhopper/hybris-connector/blob/master/README.md#install-the-extension).
+
 # Basic overview
 
 The hybris Commerce Suite is based on a modular concept that allows new logic to be located in separate, function-specific extensions.
