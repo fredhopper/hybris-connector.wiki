@@ -1,4 +1,4 @@
-*Welcome the the Fredhopper/SAP Hybris Connector Wiki*
+*Welcome to the Fredhopper/SAP Hybris Connector Wiki*
 
 ![](https://raw.githubusercontent.com/fredhopper/hybris-connector/master/Fredhopper_logo.jpg)
 
