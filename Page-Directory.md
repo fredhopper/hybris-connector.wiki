@@ -4,7 +4,7 @@ Welcome to the hybris Connector Wiki!
 
 [Overview](https://github.com/fredhopper/hybris-connector/wiki/Overview)
 
-[Connector Setup Step by Step](https://github.com/fredhopper/hybris-connector/wiki/Connector-Setup-Step-by-Step)
+[(Archived) Connector Setup Step by Step](https://github.com/fredhopper/hybris-connector/wiki/Connector-Setup-Step-by-Step)
 
 [(Archived) Installing the Extension](https://github.com/fredhopper/hybris-connector/wiki/Installing-the-Extension)
 
