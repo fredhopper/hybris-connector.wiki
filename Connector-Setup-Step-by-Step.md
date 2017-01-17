@@ -1,3 +1,5 @@
+> **IMPORTANT:** This page is now archived. To learn how to install and configure the extension, see [README.md](https://github.com/fredhopper/hybris-connector/blob/master/README.md#install-the-extension).
+
 The following page describes the mandatory steps needed to integrate the Connector in your project.
 
 _Prerequisite_: your project is using the Hybris Accelerator.
