@@ -28,7 +28,7 @@ The following diagram illustrates how `CategoryDataCollector` identifies and gat
 
 The top-level category in the Fredhopper categorisation is the `universe`. Typically, a Fredhopper setup has a single `universe`. In the Spring bean definition of the `fredhoppersearch` extension, you can set the top-level category name using the `universe` attribute of the `CategoryDataCollector` bean.
 
-`CategoryDataCollector` consults `FhCategorySource` to determine the children of the top-level category (the `universe`) and to populate the sub-category data. To set one or more hybris root categories as sub-categories, you need to assign their codes to a `FhCategorySource` bean.
+`CategoryDataCollector` consults `fhCategorySource` to determine the children of the top-level category (the `universe`) and to populate the sub-category data. To set one or more hybris root categories as sub-categories, you need to assign their codes to a `fhCategorySource` bean.
 
 The following `XML` snippet illustrates how to configure the Spring beans to gather category and sub-category data:
 
@@ -65,13 +65,13 @@ The following diagram illustrates how `ProductDataCollector` identifies and gath
 
 [[images/ProductDataCollector.png]]
 
-The default implementation of the `ProductDataCollector` bean identifies the products to be indexed using the query executed in the encapsulated `FhProductDao`. Relevant attributes and locales are identified using the supplied configuration `IndexConfig` object, which is managed in the database.
+The default implementation of the `ProductDataCollector` bean identifies the products to be indexed using the query executed in the encapsulated `fhProductDao`. Relevant attributes and locales are identified using the supplied configuration `IndexConfig` object, which is managed in the database.
 
 `ProductModels` are retrieved in batches. The `ProductDataCollector` delegates the conversion of the `ProductModel` batches to `FhProductData` objects to the `FhProductConverter`. The `ProductEssentialsPopulator` is called upon during `ProductModel` conversion by the `FhProductConverter` to take care of populating the product identifier and category values.
 
 The `Generator` construct outputs these data transfer objects (DTOs) ID, attribute, and category values to the various `CSV` files of the Fredhopper input.
 
-> **TIP:** To change the search criteria for product identification, override the default `FhProductDao` query. You can use Spring to configure the various populators called during the conversion.
+> **TIP:** To change the search criteria for product identification, override the default `fhProductDao` query. You can use Spring to configure the various populators called during the conversion.
 
 ### Attributes
 
