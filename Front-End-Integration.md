@@ -1,90 +1,29 @@
-## Integration with default hybris logic
+After you have successfully generated, indexed, and published your data, your Fredhopper instance is ready to answer queries and serve your hybris-based site. You need to update your front-end to process the search requests and responses.
 
-Once your data has been successfully generated, published and indexed, the Fredhopper instance is ready to answer queries and serve your site.
+* [Hybris Integration](#hybris-integration)
+* [Generating Queries](#generating-queries)
+* [Processing Responses](#processing-responses)
 
-As both the search request and response formats for these interactions differ from the hybris standard, the Connector plug-in is provided to port the hybris logic to Fredhopper.
+## Hybris Integration
 
-This is achieved by injecting Fredhopper-specific ProductSearchService and SearchResponsePopulator implementations into the existing hybris framework.
+You can find the Spring bean configurations that handle the integration in [`fredhoppersearch-query-spring.xml`](https://github.com/fredhopper/hybris-connector/blob/master/fredhoppersearch/resources/fredhoppersearch-query-spring.xml).
 
-You will find the key Spring bean configurations that handle this in the 'fredhoppersearch-query-spring.xml' file.
+The *Fredhopper/SAP Hybris Connector* extension ports the Solr logic for search request and response formats to Fredhopper. To achieve this, the Connector injects Fredhopper-specific `ProductSearchService` and `SearchResponsePopulator` implementations into the existing hybris framework. For example, the `DefaultFhProductSearchService` logic substitutes the standard hybris `ProductSearchService` implementation.
 
-    <alias name="defaultFhProductSearchService" alias="fhProductSearchService" />
-    <bean id="defaultFhProductSearchService" class="com.fredhopper.connector.query.DefaultFhProductSearchService">
-        <property name="fhQueryService" ref="fhQueryService" />
-        <property name="localeResolutionStrategy" ref="localeResolutionStrategy"/>
-        <property name="searchResponseConverter" ref="fhSearchResponseConverter" />
-        <property name="siteConfigService" ref="siteConfigService"/>
-        <property name="sanitizeIdStrategy" ref="sanitizeIdStrategy"/>
-    </bean>
-  
-    <bean id="fhQueryService" class="com.fredhopper.core.connector.query.service.DefaultFhQueryService">
-        <property name="serviceUrl" value="${fh.instance.query.url}" />
-        <property name="serviceUsername" value="${fh.instance.username}" />
-        <property name="servicePassword" value="${fh.instance.password}" />
-        <property name="maxRetries" value="3"/>
-    </bean>
+The provided Fredhopper implementation interacts with the [`query-lang-X.XX.X.jar`](https://github.com/fredhopper/hybris-connector/tree/master/fredhoppersearch/lib), a software library to manipulate the [Fredhopper Query API](https://www.fredhopper.com/learningcenter/display/learningcenter/Fredhopper+Query+Language), generate queries, and construct response objects. The Fredhopper Query API connects Fredhopper with front-end applications and lets you create Fredhopper functionalities in your presentation layer.
 
-## Search
+## Generating Queries
 
-The Fredhopper Query API connects Fredhopper with front-end applications and allows you to create Fredhopper functionalities in your presentation layer.
+To execute a search, a `Query` object is constructed from the various search parameters and passed to `FhQueryService`. Next, a web service call is executed against the Fredhopper instance.
 
- The Connector's DefaultFhProductSearchService logic is designed to substitute the standard hybris ProductSearchService implementation.
+The resulting `XML` response is passed back to the `FhProductSearchService` in the form of a `Page` object.
 
-The provided Fredhopper implementation interacts with the 'Query Language' jar, a software library to manipulate the Fredhopper Query Language, to generate queries and construct response objects.
+> **What to do in your front-end:** You need to use the [Fredhopper Query API](https://www.fredhopper.com/learningcenter/display/learningcenter/Fredhopper+Query+Language) to construct your queries to Fredhopper. For more information, see [Fredhopper Learning Center: Front-end integration](https://www.fredhopper.com/learningcenter/display/learningcenter/Front-end+integration).
 
-To execute a search, a 'Query' object is constructed from the various search parameters and passed to the FhQueryService, where a web service call is executed against the Fredhopper instance.
+## Processing Responses
 
-The resulting XML response is passed back to the FhProductSearchService in the form of a 'Page' object.
+The Connector relies on `FhSearchResponseConverter` and the implementation of its populators to translate the `Page` object into a standard hybris `ProductCategorySearchPageData` data transfer object (DTO).
 
-## Query Result
+The `FhSearchResponseConverter` bean is called from the `DefaultFhProductSearchService` to populate the `ProductCategorySearchPageData` DTO. Its `DocumentSearchResultValuePopulator` populator is responsible for extracting the product details from the response.
 
-The Connector relies upon the FhSearchResponseConverter and the implementation of its various populators to translate the result response 'Page' object into a standard hybris ProductCategorySearchPageData DTO.
-
-In doing so, other parts of the hybris front-end can be left virtually untouched, as the various layers above the ProductSearchService need not be changed to work with this form of input.
-
-The FhSearchResponseConverter bean is called from the DefaultFhProductSearchService to populate the DTO. 
-
-The FhSearchResponseConverter itself encapsulates a number of SearchResponsePopulators;
-
-    <alias name="defaultFhSearchResponseConverter" alias="fhSearchResponseConverter" />
-    <bean id="defaultFhSearchResponseConverter" parent="abstractPopulatingConverter">
-        <property name="targetClass" value="de.hybris.platform.commerceservices.search.facetdata.ProductCategorySearchPageData" />
-        <property name="populators">
-            <list>   
-                <ref bean="fhSearchResponseResultsPopulator" />
-                <ref bean="fhSearchResponseQueryPopulator" />
-                <ref bean="fhSearchResponsePaginationPopulator" />
-                <ref bean="fhSearchResponseFacetsPopulator" />
-                <ref bean="fhSearchResponseBreadcrumbsPopulator" />
-                <ref bean="fhSearchResponseSortsPopulator" />
-                <ref bean="fhSearchResponseFreeTextSearchPopulator" />
-                <ref bean="fhSearchResponseCategoryCodePopulator" />
-                <ref bean="fhSearchResponseSpellingSuggestionPopulator" />
-                <ref bean="fhSearchResponseKeywordRedirectPopulator" />
-            </list>
-        </property>
-    </bean>
-
-    <alias name="defaultFhSearchResponseResultsPopulator" alias="fhSearchResponseResultsPopulator" />
-    <bean id="defaultFhSearchResponseResultsPopulator" class="com.fredhopper.connector.query.populator.SearchResponseResultsPopulator">
-        <property name="searchResultConverter" ref="fhDocumentSearchResultConverter" />
-    </bean>
-
-    <alias name="defaultFhDocumentSearchResultConverter" alias="fhDocumentSearchResultConverter" />
-    <bean id="defaultFhDocumentSearchResultConverter" parent="abstractPopulatingConverter">
-        <property name="targetClass" value="de.hybris.platform.commerceservices.search.resultdata.SearchResultValueData" />
-        <property name="populators">
-            <list>
-                <ref bean="fhDocumentSearchResultValuePopulator" />
-            </list>
-        </property>
-    </bean>
-
-    <alias name="defaultFhDocumentSearchResultValuePopulator" alias="fhDocumentSearchResultValuePopulator" />
-    <bean id="defaultFhDocumentSearchResultValuePopulator"
-        class="com.fredhopper.connector.query.populator.DocumentSearchResultValuePopulator">
-        <property name="commonI18NService" ref="commonI18NService" />
-        <property name="imageFormatMapping" ref="fhImageFormatMapping" />
-    </bean>
-
-The 'DocumentSearchResultValuePopulator' is of particular note as it is responsible for extracting the product details from the response.
+> **What to do in your front-end:** Because the Connector takes care to translate the query results to the standard `ProductCategorySearchPageData`, you can leave the front-end which handles query results virtually untouched. Layers above `ProductSearchService` do not require any changes to work with the input.
